@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Precision Poultry Tech: Advanced Bio-Velocity Dashboard</title>
+    
+    <!-- Tailwind CSS for modern adaptive layouts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- MathJax Setup for elegant, reactive mathematical expressions -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                enableMenu: false
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    
+    <style>
+        :root {
+            --primary: #fbbf24;    /* Vivid Amber Gold */
+            --secondary: #d97706;  /* Burnished Copper */
+            --accent: #f97316;     /* Kinetic Orange */
+            --text-main: #f5f5f4;  /* Warm Stone White */
+            --math-color: #fde68a; /* Soft Cream Gold */
+            --cyber-cyan: #38bdf8; /* Cybernetic Diagnostic Blue */
+            
+            /* Glassmorphic Panel Overlays */
+            --panel-bg: rgba(20, 14, 10, 0.72);   /* Dark Walnut Tobacco with 72% opacity */
+            --panel-border: rgba(217, 119, 6, 0.15);
+            --card-glow: rgba(217, 119, 6, 0.05);
+            
+            /* Biological Timeline Zone Highlights used in Chart Background */
+            --zone-starter: rgba(217, 119, 6, 0.08);  
+            --zone-grower: rgba(249, 115, 22, 0.04);   
+            --zone-finisher: rgba(239, 68, 68, 0.04);  
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: #060403;
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        .video-bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -3;
+            overflow: hidden;
+            background-color: #060403;
+        }
+
+        .video-bg-container video {
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            filter: blur(5px) brightness(0.22) saturate(0.5); /* Ambient, muted movement for text contrast */
+        }
+
+        .video-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            background: radial-gradient(circle, rgba(13,9,7,0.1) 0%, rgba(6,4,3,0.96) 100%);
+            pointer-events: none;
+        }
+
+        .ambient-orb {
+            position: fixed;
+            width: 650px;
+            height: 650px;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -2;
+            pointer-events: none;
+            will-change: transform;
+        }
+        .orb-1 { 
+            background: radial-gradient(circle, rgba(217, 119, 6, 0.07) 0%, rgba(0,0,0,0) 70%);
+            animation: orbFloat1 45s infinite alternate ease-in-out;
+        }
+        .orb-2 { 
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.05) 0%, rgba(0,0,0,0) 70%);
+            animation: orbFloat2 38s infinite alternate ease-in-out;
+        }
+        .orb-3 { 
+            background: radial-gradient(circle, rgba(249, 115, 22, 0.04) 0%, rgba(0,0,0,0) 70%);
+            animation: orbFloat3 52s infinite alternate ease-in-out;
+        }
+
+        @keyframes orbFloat1 {
+            0% { transform: translate(-10%, -10%) scale(1); }
+            100% { transform: translate(50%, 30%) scale(1.2); }
+        }
+        @keyframes orbFloat2 {
+            0% { transform: translate(60%, 40%) scale(1.1); }
+            100% { transform: translate(-20%, -30%) scale(0.9); }
+        }
+        @keyframes orbFloat3 {
+            0% { transform: translate(10%, 80%) scale(0.9); }
+            100% { transform: translate(40%, -20%) scale(1.3); }
+        }
+
+        .flock-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .flying-bird {
+            position: absolute;
+            width: 80px;
+            height: 50px;
+            pointer-events: none;
+            will-change: transform;
+            filter: drop-shadow(0 4px 8px rgba(251, 191, 36, 0.12));
+        }
+
+        @keyframes wingFlap {
+            0% { transform: rotateX(0deg) translateY(0); }
+            50% { transform: rotateX(65deg) translateY(-5px); }
+            100% { transform: rotateX(0deg) translateY(0); }
+        }
+
+        .bird-wing-left {
+            transform-origin: 30px 20px;
+            animation: wingFlap 0.8s infinite ease-in-out;
+        }
+
+        .bird-wing-right {
+            transform-origin: 30px 20px;
+            animation: wingFlap 0.8s infinite ease-in-out;
+            animation-delay: 0.05s; /* Asymmetric natural flapping delay */
+        }
+
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(25px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-reveal {
+            opacity: 0;
+            animation: fadeInUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .delay-1 { animation-delay: 0.15s; }
+        .delay-2 { animation-delay: 0.3s; }
+        .delay-3 { animation-delay: 0.45s; }
+        .delay-4 { animation-delay: 0.6s; }
+
+        /* Glassmorphic Panel Base Styles & Hover Transitions */
+        .modular-box {
+            background: var(--panel-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--panel-border);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255,255,255,0.03);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), 
+                        border-color 0.5s ease,
+                        box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .modular-box:hover {
+            transform: translateY(-4px) scale(1.005);
+            border-color: rgba(217, 119, 6, 0.35);
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.85), 
+                        0 0 30px rgba(217, 119, 6, 0.15);
+        }
+
+        /* Cyberpunk styled continuous radial status ripple animation */
+        .status-pulse {
+            position: relative;
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+        }
+        .status-pulse::after {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: -6px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #10b981;
+            opacity: 0;
+            animation: rippleActive 2s infinite ease-out;
+        }
+
+        @keyframes rippleActive {
+            0% { transform: scale(0.5); opacity: 0.8; }
+            100% { transform: scale(1.8); opacity: 0; }
+        }
+
+        /* Math formula highlight flash on updating parameters */
+        @keyframes flashBorder {
+            0% { border-color: rgba(217, 119, 6, 0.2); box-shadow: none; }
+            50% { border-color: var(--primary); box-shadow: 0 0 15px rgba(251, 191, 36, 0.25); }
+            100% { border-color: rgba(217, 119, 6, 0.2); box-shadow: none; }
+        }
+        .math-flash-update {
+            animation: flashBorder 0.8s ease-out;
+        }
+
+        /* Premium slider custom tracking highlights */
+        .cyber-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: #231811;
+            border-radius: 10px;
+            outline: none;
+            border: 1px solid rgba(217, 119, 6, 0.15);
+            transition: background 0.3s;
+        }
+        .cyber-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 2px solid var(--secondary);
+            cursor: pointer;
+            box-shadow: 0 0 8px var(--secondary);
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.2s;
+        }
+        .cyber-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.3);
+            background: #ffffff;
+            box-shadow: 0 0 15px #ffffff;
+        }
+
+        /* Interactive Output Section slide reveal and high glow */
+        #interactive-output {
+            display: none;
+            animation: slideUpGlow 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes slideUpGlow {
+            0% { transform: translateY(20px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; box-shadow: 0 0 40px rgba(217, 119, 6, 0.3); }
+        }
+
+        /* Pulsing Instruction Banner styling */
+        .instruction-tag {
+            background: rgba(35, 24, 17, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px dashed var(--secondary);
+            animation: amberPulse 2.5s infinite alternate ease-in-out;
+        }
+
+        @keyframes amberPulse {
+            0% { box-shadow: 0 0 5px rgba(217, 119, 6, 0.1); border-color: rgba(217, 119, 6, 0.25); background: rgba(28, 19, 14, 0.7); }
+            100% { box-shadow: 0 0 25px rgba(217, 119, 6, 0.35); border-color: rgba(217, 119, 6, 0.8); background: rgba(51, 34, 24, 0.85); }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+<!-- Cinematic environmental backdrop video -->
+<div class="video-bg-container">
+    <video autoplay loop muted playsinline poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+        <source src="https://player.vimeo.com/external/435674703.sd.mp4?s=99645ebff608b49e156f4d2fbcbb49e89ff5287f&profile_id=165&oauth2_token_id=57447761" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+</div>
+<div class="video-overlay"></div>
+
+<!-- Cyber-agricultural environmental lighting simulation spheres -->
+<div class="ambient-orb orb-1"></div>
+<div class="ambient-orb orb-2"></div>
+<div class="ambient-orb orb-3"></div>
+
+<!-- Spawning canvas for drifting air ventilation particles -->
+<canvas id="ventilation-particles" class="fixed top-0 left-0 w-full h-full pointer-events-none z-[-1]"></canvas>
+
+<!-- Spawning layer for animated background vector birds -->
+<div class="flock-container" id="birds-layer"></div>
+
+<!-- MASTER CONTAINER: Single elegant vertical flow to keep content highly readable and connected -->
+<div class="max-w-[1200px] mx-auto flex flex-col gap-6 relative z-10">
+
+    <!-- HEADER PANEL: Beautiful entry statement -->
+    <div class="modular-box p-6 md:p-8 rounded-2xl border-l-[6px] border-r-[6px] border-amber-600 text-center relative overflow-hidden animate-reveal delay-1">
+        <h1 class="text-amber-400 text-2xl md:text-4xl font-bold tracking-wide mb-3 drop-shadow-[0_0_15px_rgba(251,191,36,0.35)]">
+            Precision Poultry Tech: Feed Intake Velocity Analytics
+        </h1>
+        <div class="inline-flex items-center gap-3 bg-black/40 px-4 py-2 rounded-full border border-amber-500/20 text-xs md:text-sm text-stone-300">
+            <span class="status-pulse"></span>
+            <span>MathJax Engine & Live Derivative Solver Online</span>
+        </div>
+    </div>
+    
+    <!-- UNIFIED DASHBOARD: Borderless single flow section designed for premium readability -->
+    <div class="modular-box p-6 md:p-10 rounded-2xl animate-reveal delay-2 flex flex-col gap-8 relative overflow-hidden">
+        
+        <!-- SECTION 1: Editorial Overview & Science Briefing with Bioscience Problem Statement -->
+        <div class="border-b border-amber-900/30 pb-8">
+            <div class="flex flex-col lg:flex-row gap-8 items-start">
+                <div class="flex-1">
+                    <h2 class="text-amber-400 text-xl md:text-2xl font-bold tracking-wide mb-4 flex items-center gap-2">
+                        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="text-amber-500"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                        Biological System Mechanics
+                    </h2>
+                    <div class="text-sm md:text-base leading-relaxed text-stone-300 space-y-4">
+                        <p>
+                            In modern closed-house broiler operations, feed conversion efficiency is the primary driver of profitability. While tracking total feed stock consumed tells you your past inventory costs, precision husbandry requires analyzing the <strong class="text-amber-400">velocity of feed consumption</strong>.
+                        </p>
+                        <p>
+                            Broiler growth kinetics follow an S-curve. By calculating the first derivative, $f'(x)$, automated systems monitor the exact daily acceleration of a bird's nutritional needs. This allows farm managers to calibrate automated feeding augers and use consumption velocity as a real-time health sensor to detect stress or clinical anomalies.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Bioscience Problem Highlight Box -->
+                <div class="w-full lg:w-[400px] bg-red-950/20 border border-red-500/30 rounded-xl p-5 shadow-[0_0_15px_rgba(239,68,68,0.1)] relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-red-500/5 rounded-full blur-2xl pointer-events-none"></div>
+                    <h3 class="text-red-400 text-sm font-bold uppercase tracking-wider mb-2.5 flex items-center gap-2">
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" class="text-red-500"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                        Bioscience Problem Statement
+                    </h3>
+                    <h4 class="text-white text-xs md:text-sm font-semibold mb-2">The Tropical Metabolic Paradox</h4>
+                    <p class="text-xs md:text-sm text-stone-300 leading-relaxed mb-3">
+                        Modern high-yielding broiler genetics (e.g., Cobb 500) are selectively bred for rapid muscular protein synthesis. This biological process generates heavy internal <strong class="text-red-300">metabolic heat</strong>. 
+                    </p>
+                    <p class="text-xs md:text-sm text-stone-300 leading-relaxed">
+                        In hot, humid tropical climates, birds struggle to reject this heat, leading to acute heat stress. Static daily scales miss the critical threshold hours. By evaluating the real-time velocity $f'(x)$, ventilation controllers can forecast and proactively offset these heat peaks before fatal physiological failures occur.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: Dynamic S-Curve Interactive Parameter Controllers -->
+        <div class="border-b border-amber-900/30 pb-8">
+            <h3 class="text-amber-400 text-lg font-bold uppercase tracking-wider mb-6 flex items-center gap-2">
+                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="text-amber-500"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-8h-2v6h2V9h6V7h-6V5z"/></svg>
+                Biological Parameter Tuning
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                <!-- Parameter Limit Slider (L) -->
+                <div>
+                    <div class="flex justify-between items-center mb-2 text-sm font-semibold">
+                        <span class="text-stone-200">Asymptotic Intake Limit ($L$)</span>
+                        <span class="text-amber-400 font-mono bg-black/30 px-3 py-1 rounded border border-amber-500/10" id="val-L">5200 g</span>
+                    </div>
+                    <input type="range" min="3500" max="6500" step="50" value="5200" class="cyber-slider" id="slider-L">
+                    <span class="text-[11px] text-stone-400 block mt-1">Target Cumulative Consumption (g)</span>
+                </div>
+
+                <!-- Parameter Growth Steepness Slider (k) -->
+                <div>
+                    <div class="flex justify-between items-center mb-2 text-sm font-semibold">
+                        <span class="text-stone-200">Velocity Growth Constant ($k$)</span>
+                        <span class="text-amber-400 font-mono bg-black/30 px-3 py-1 rounded border border-amber-500/10" id="val-k">0.130</span>
+                    </div>
+                    <input type="range" min="0.08" max="0.22" step="0.005" value="0.13" class="cyber-slider" id="slider-k">
+                    <span class="text-[11px] text-stone-400 block mt-1">Growth steepness and acceleration rate</span>
+                </div>
+
+                <!-- Parameter Day of Peak Velocity Slider (x0) -->
+                <div>
+                    <div class="flex justify-between items-center mb-2 text-sm font-semibold">
+                        <span class="text-stone-200">Inflection Point Day ($x_0$)</span>
+                        <span class="text-amber-400 font-mono bg-black/30 px-3 py-1 rounded border border-amber-500/10" id="val-x0">Day 26</span>
+                    </div>
+                    <input type="range" min="18" max="32" step="1" value="26" class="cyber-slider" id="slider-x0">
+                    <span class="text-[11px] text-stone-400 block mt-1">Day of absolute peak daily feed acceleration</span>
+                </div>
+            </div>
+
+            <!-- Quick Template Presets -->
+            <div class="flex flex-wrap items-center gap-3">
+                <span class="text-xs uppercase text-stone-400 font-bold tracking-wider">Environmental & Strain Profiles:</span>
+                <button class="bg-amber-950/40 text-stone-300 border border-amber-500/25 py-1.5 px-4 rounded-lg text-xs md:text-sm font-semibold transition hover:bg-amber-500/20 active:scale-95 focus:outline-none" id="preset-cobb" onclick="setPreset('cobb')">Cobb 500 Std</button>
+                <button class="bg-amber-950/40 text-stone-300 border border-amber-500/25 py-1.5 px-4 rounded-lg text-xs md:text-sm font-semibold transition hover:bg-amber-500/20 active:scale-95 focus:outline-none" id="preset-fast" onclick="setPreset('fast')">Accelerated Development</button>
+                <button class="bg-amber-950/40 text-stone-300 border border-amber-500/25 py-1.5 px-4 rounded-lg text-xs md:text-sm font-semibold transition hover:bg-amber-500/20 active:scale-95 focus:outline-none" id="preset-stress" onclick="setPreset('stress')">Heat Stress (Tropical)</button>
+            </div>
+        </div>
+
+        <!-- SECTION 3: Live Mathematical Formulation Displays -->
+        <div class="border-b border-amber-900/30 pb-8">
+            <h3 class="text-amber-400 text-lg font-bold uppercase tracking-wider mb-4">Live Calculus Formulations</h3>
+            <p class="text-sm text-stone-300 mb-6">
+                Below are the active, evaluated functions describing total intake volume $f(x)$ and its instantaneous rate $f'(x)$ relative to your slider parameters.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <div class="text-xs uppercase text-stone-400 font-bold tracking-wider mb-2">Cumulative Intake Equation $f(x)$:</div>
+                    <div class="bg-black/80 text-amber-200 p-4 rounded-xl border border-amber-900/40 border-l-4 border-l-amber-600 overflow-visible shadow-inner shadow-black transition duration-300" id="eq-fx">
+                        \[ f(x) = \frac{5200}{1 + e^{-0.130(x - 26)}} \]
+                    </div>
+                </div>
+                <div>
+                    <div class="text-xs uppercase text-stone-400 font-bold tracking-wider mb-2">First Derivative Rate $f'(x)$ (Velocity):</div>
+                    <div class="bg-black/80 text-amber-200 p-4 rounded-xl border border-amber-900/40 border-l-4 border-l-amber-600 overflow-visible shadow-inner shadow-black transition duration-300" id="eq-fprime">
+                        \[ f'(x) = \frac{676 \cdot e^{-0.130(x - 26)}}{\left(1 + e^{-0.130(x - 26)}\right)^2} \]
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 4: Dual-Axis Graph Visualization -->
+        <div>
+            <h3 class="text-amber-400 text-lg font-bold uppercase tracking-wider mb-2">Interactive Velocity Timeline</h3>
+            <p class="text-sm text-stone-300 mb-4">
+                The golden curve represents accumulated intake, while the cybernetic blue curve shows the daily feed velocity.
+            </p>
+            <div class="relative h-[320px] md:h-[480px] w-full bg-black/40 rounded-xl p-3 border border-amber-900/20">
+                <canvas id="poultryChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- INSTRUCTION BANNER: Pulsing visual anchor to prompt interaction -->
+    <div class="instruction-tag p-4 rounded-xl text-center font-semibold text-white flex items-center justify-center gap-3 text-sm animate-reveal delay-3">
+        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" class="text-amber-500 animate-bounce"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        <span>Interactive Interface Enabled: Move sliders to adapt curves globally, or click directly on nodes above to run biological calculus checks.</span>
+    </div>
+
+    <!-- DIAGNOSTIC OUTPUT SECTOR: Deep analytics container appearing smoothly upon interactions -->
+    <div id="interactive-output" class="modular-box p-6 md:p-8 rounded-2xl border-l-[6px] border-l-amber-600">
+        <h3 class="text-amber-400 text-lg md:text-2xl font-bold mb-4 flex items-center gap-3">
+            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="text-cyan-400"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+            Automated Diagnostic Analytics - Production Day <span id="span-day" class="text-white font-mono bg-amber-950/60 px-3 py-1 rounded border border-amber-500/20">0</span>
+        </h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            <div class="bg-black/50 p-5 rounded-xl border border-amber-900/20 shadow-inner">
+                <div class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-1">Cumulative Intake $f(x)$</div>
+                <div class="text-2xl font-bold text-white"><span id="span-fx" class="font-mono">0</span> <span class="text-sm font-semibold text-stone-400">grams</span></div>
+            </div>
+            <div class="bg-black/50 p-5 rounded-xl border border-amber-900/20 shadow-inner">
+                <div class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-1">Daily Feed Velocity $f'(x)$</div>
+                <div class="text-2xl font-bold text-amber-400"><span id="span-fprime" class="font-mono">0.00</span> <span class="text-sm font-semibold text-stone-400">g/day</span></div>
+            </div>
+            <div class="bg-black/50 p-5 rounded-xl border border-amber-900/20 shadow-inner">
+                <div class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-1">Kinetic Biological Phase</div>
+                <div class="text-xl font-bold text-orange-500 leading-tight pt-1" id="span-phase">Acceleration</div>
+            </div>
+        </div>
+        
+        <!-- Live Inventory Feed Estimator -->
+        <div class="bg-black/40 border border-cyan-500/20 p-5 rounded-xl flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <label for="flock-size-input" class="text-sm font-semibold text-cyan-400">Flock Size Estimate:</label>
+                <input type="number" id="flock-size-input" class="bg-black/80 border border-cyan-500/40 text-white px-3 py-2 rounded-lg font-mono w-28 focus:outline-none focus:border-cyan-400 focus:shadow-[0_0_10px_rgba(56,189,248,0.2)] transition" value="10000" min="100" max="1000000" step="100">
+                <span class="text-sm text-stone-400">broilers</span>
+            </div>
+            <div class="text-sm md:text-base text-white font-semibold">
+                Daily Feed Requirement on Day <span id="calc-day" class="text-cyan-400">0</span>: <strong class="text-xl md:text-2xl text-cyan-400 font-mono" id="calc-total">0.0</strong> <span class="text-stone-300">kg/day</span>
+            </div>
+        </div>
+        
+        <p class="mt-5 text-sm text-stone-300">
+            <strong>Action Directive:</strong> <span id="span-explanation" class="text-white">Click a coordinate inside the timeline chart to output automated advisory insights.</span>
+        </p>
+    </div>
+
+    <!-- SCHOLARLY REFERENCES FOOTER -->
+    <div class="modular-box p-6 rounded-xl text-xs md:text-sm text-stone-400 bg-amber-950/10 animate-reveal delay-4">
+        <h4 class="text-amber-400 font-bold mb-2">Scientific Citations & Baselines</h4>
+        <p class="mb-3">Our system equations are adapted from production efficiency matrices optimized for humid equatorial zones.</p>
+        <ul class="list-disc pl-5 flex flex-col gap-1">
+            <li><strong>Physiological Standard:</strong> Aligned with Cobb 500 Performance Guidelines. <a href="https://www.cobb-vantress.com/" target="_blank" class="text-amber-500 hover:underline">Reference Sheet [Web Link]</a></li>
+            <li><strong>Tropical Climatic Adaptation:</strong> Guided by closed-house stocking directives of the Department of Veterinary Services (DVS) Malaysia. <a href="https://www.dvs.gov.my/" target="_blank" class="text-amber-500 hover:underline">DVS Portal [Web Link]</a></li>
+        </ul>
+    </div>
+
+</div>
+
+<script>
+    const canvas = document.getElementById('ventilation-particles');
+    const ctxParticles = canvas.getContext('2d');
+    const particles = [];
+
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+
+    class VentilationParticle {
+        constructor() {
+            this.reset();
+            this.x = Math.random() * canvas.width;
+        }
+
+        reset() {
+            this.x = -20;
+            this.y = Math.random() * canvas.height;
+            this.size = Math.random() * 1.5 + 0.5;
+            this.speedX = Math.random() * 0.8 + 0.2;
+            this.speedY = Math.sin(this.x * 0.01) * 0.15;
+            this.alpha = Math.random() * 0.4 + 0.15;
+        }
+
+        update() {
+            this.x += this.speedX;
+            this.y += Math.sin(this.x * 0.005) * 0.2;
+            if (this.x > canvas.width + 20) {
+                this.reset();
+            }
+        }
+
+        draw() {
+            ctxParticles.beginPath();
+            ctxParticles.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctxParticles.fillStyle = `rgba(251, 191, 36, ${this.alpha})`;
+            ctxParticles.shadowBlur = 8;
+            ctxParticles.shadowColor = '#d97706';
+            ctxParticles.fill();
+            ctxParticles.shadowBlur = 0; // reset
+        }
+    }
+
+    function initParticles() {
+        resizeCanvas();
+        for (let i = 0; i < 45; i++) {
+            particles.push(new VentilationParticle());
+        }
+    }
+
+    function animateParticles() {
+        ctxParticles.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < particles.length; i++) {
+            particles[i].update();
+            particles[i].draw();
+        }
+        requestAnimationFrame(animateParticles);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+
+    const birdsContainer = document.getElementById('birds-layer');
+    const flock = [];
+    const maxBirds = 9;
+
+    const birdSVG = `
+    <svg viewBox="0 0 100 60" width="100%" height="100%">
+        <!-- Left Wing -->
+        <path class="bird-wing-left" d="M 35 25 Q 15 -5 10 10 Q 15 25 35 25 Z" fill="rgba(251, 191, 36, 0.45)"/>
+        <!-- Right Wing -->
+        <path class="bird-wing-right" d="M 35 25 Q 55 -5 60 10 Q 55 25 35 25 Z" fill="rgba(217, 119, 6, 0.35)"/>
+        <!-- Core Body Shape -->
+        <path d="M 25 25 C 20 23, 15 27, 10 25 C 15 23, 20 21, 25 25" fill="rgba(249, 115, 22, 0.65)" stroke="rgba(251, 191, 36, 0.5)" stroke-width="0.5"/>
+        <circle cx="35" cy="25" r="4.5" fill="#fbbf24"/>
+        <polygon points="38,24 45,25 38,26" fill="#f5f5f4"/>
+    </svg>`;
+
+    class BirdAgent {
+        constructor() {
+            this.element = document.createElement('div');
+            this.element.className = 'flying-bird';
+            this.element.innerHTML = birdSVG;
+            birdsContainer.appendChild(this.element);
+            this.reset();
+            // Stagger start points along screen width to prevent crowding on load
+            this.x = Math.random() * window.innerWidth;
+        }
+
+        reset() {
+            this.x = -150;
+            this.y = Math.random() * (window.innerHeight * 0.55) + (window.innerHeight * 0.08);
+            this.scale = Math.random() * 0.6 + 0.35; // Parallax depth sizing
+            this.speedX = Math.random() * 1.3 + 0.8;
+            this.waveHeight = Math.random() * 1.2 + 0.4;
+            this.waveSpeed = Math.random() * 0.015 + 0.008;
+            this.angle = Math.random() * Math.PI;
+            
+            this.element.style.width = `${100 * this.scale}px`;
+            this.element.style.height = `${60 * this.scale}px`;
+            this.element.style.opacity = this.scale * 0.85;
+            
+            const flapSpeed = 0.45 + (1 / this.speedX) * 0.4;
+            const leftWing = this.element.querySelector('.bird-wing-left');
+            const rightWing = this.element.querySelector('.bird-wing-right');
+            if (leftWing && rightWing) {
+                leftWing.style.animationDuration = `${flapSpeed}s`;
+                rightWing.style.animationDuration = `${flapSpeed}s`;
+            }
+        }
+
+        update() {
+            this.x += this.speedX;
+            this.angle += this.waveSpeed;
+            const computedY = this.y + Math.sin(this.angle) * (18 * this.waveHeight);
+            
+            // Render smooth transitions with GPU hardware acceleration
+            this.element.style.transform = `translate3d(${this.x}px, ${computedY}px, 0)`;
+            
+            if (this.x > window.innerWidth + 150) {
+                this.reset();
+            }
+        }
+    }
+
+    function initFlock() {
+        for (let i = 0; i < maxBirds; i++) {
+            flock.push(new BirdAgent());
+        }
+    }
+
+    function animateFlock() {
+        for (let i = 0; i < flock.length; i++) {
+            flock[i].update();
+        }
+        requestAnimationFrame(animateFlock);
+    }
+
+    let audioCtx = null;
+
+    function playSynthTone(frequency) {
+        try {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            // Map the derivative feed acceleration to pitch frequency
+            const pitch = 200 + (frequency * 2.3);
+            osc.frequency.setValueAtTime(pitch, audioCtx.currentTime);
+            osc.type = 'sine';
+            
+            gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.55);
+            
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.55);
+        } catch (e) {
+            console.log("Audio pipeline bypassed: ", e);
+        }
+    }
+
+    let L_val = 5200;
+    let k_val = 0.13;
+    let x0_val = 26;
+
+    function calculateFx(x) {
+        return L_val / (1 + Math.exp(-k_val * (x - x0_val)));
+    }
+
+    function calculateFPrime(x) {
+        const expTerm = Math.exp(-k_val * (x - x0_val));
+        const denominator = Math.pow(1 + expTerm, 2);
+        return (L_val * k_val * expTerm) / denominator;
+    }
+
+    const productionDays = [];
+    const feedIntakeData = [];
+    const feedVelocityData = [];
+
+    function updateDatasetArrays() {
+        productionDays.length = 0;
+        feedIntakeData.length = 0;
+        feedVelocityData.length = 0;
+        for (let day = 0; day <= 42; day++) {
+            productionDays.push(day);
+            feedIntakeData.push(calculateFx(day).toFixed(1));
+            feedVelocityData.push(calculateFPrime(day).toFixed(1));
+        }
+    }
+
+    // Dynamic MathJax re-typesetting trigger
+    function updateFormulaText() {
+        const eqFx = document.getElementById('eq-fx');
+        const eqFprime = document.getElementById('eq-fprime');
+        
+        eqFx.innerHTML = `\\[ f(x) = \\frac{${L_val}}{1 + e^{-${k_val.toFixed(3)}(x - ${x0_val})}} \\]`;
+        
+        const numeratorValue = Math.round(L_val * k_val);
+        eqFprime.innerHTML = `\\[ f'(x) = \\frac{${numeratorValue} \\cdot e^{-${k_val.toFixed(3)}(x - ${x0_val})}}{\\left(1 + e^{-${k_val.toFixed(3)}(x - ${x0_val})}\\right)^2} \\]`;
+        
+        // Add animated highlights to equations on change
+        eqFx.classList.remove('math-flash-update');
+        eqFprime.classList.remove('math-flash-update');
+        void eqFx.offsetWidth; // Force element repaint
+        eqFx.classList.add('math-flash-update');
+        eqFprime.classList.add('math-flash-update');
+
+        if (window.MathJax && MathJax.typesetPromise) {
+            MathJax.typesetPromise([eqFx, eqFprime]).catch(err => console.log('MathJax formatting error: ', err));
+        }
+    }
+
+    function animateValue(element, start, end, duration, formatFloat = false) {
+        let startTimestamp = null;
+        const step = (timestamp) => {
+            if (!startTimestamp) startTimestamp = timestamp;
+            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+            const value = progress * (end - start) + start;
+            if (formatFloat) {
+                element.innerText = value.toFixed(2);
+            } else {
+                element.innerText = Math.round(value).toLocaleString();
+            }
+            if (progress < 1) {
+                window.requestAnimationFrame(step);
+            }
+        };
+        window.requestAnimationFrame(step);
+    }
+
+    const ctx = document.getElementById('poultryChart').getContext('2d');
+    
+    const cumGradient = ctx.createLinearGradient(0, 0, 0, 450);
+    cumGradient.addColorStop(0, 'rgba(251, 191, 36, 0.4)');
+    cumGradient.addColorStop(0.7, 'rgba(40, 27, 19, 0.1)');
+    cumGradient.addColorStop(1, 'rgba(6, 4, 3, 0)');          
+
+    const velGradient = ctx.createLinearGradient(0, 0, 0, 450);
+    velGradient.addColorStop(0, 'rgba(56, 189, 248, 0.3)');
+    velGradient.addColorStop(0.8, 'rgba(10, 20, 30, 0.05)');
+    velGradient.addColorStop(1, 'rgba(6, 4, 3, 0)');
+
+    updateDatasetArrays();
+
+    const poultryChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: productionDays,
+            datasets: [
+                {
+                    label: 'Cumulative Feed f(x) (g/bird)',
+                    data: feedIntakeData,
+                    borderColor: '#fbbf24', 
+                    borderWidth: 4,
+                    backgroundColor: cumGradient,
+                    fill: true,
+                    tension: 0.3, 
+                    yAxisID: 'y',
+                    pointBackgroundColor: '#ffffff',
+                    pointBorderColor: '#d97706', 
+                    pointBorderWidth: 2,
+                    pointRadius: 4,
+                    pointHoverRadius: 9,
+                    pointHoverBackgroundColor: '#fbbf24',
+                    pointHoverBorderColor: '#fff'
+                },
+                {
+                    label: "Feed Velocity f'(x) (g/bird/day)",
+                    data: feedVelocityData,
+                    borderColor: '#38bdf8', 
+                    borderWidth: 3,
+                    backgroundColor: velGradient,
+                    fill: true,
+                    tension: 0.35, 
+                    yAxisID: 'yVelocity',
+                    pointBackgroundColor: '#ffffff',
+                    pointBorderColor: '#0369a1', 
+                    pointBorderWidth: 2,
+                    pointRadius: 3.5,
+                    pointHoverRadius: 9,
+                    pointHoverBackgroundColor: '#38bdf8',
+                    pointHoverBorderColor: '#fff'
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: {
+                mode: 'index',
+                intersect: false,
+            },
+            plugins: {
+                legend: { 
+                    position: 'top', 
+                    labels: { 
+                        font: { size: 12, weight: '600' }, 
+                        color: '#f5f5f4',
+                        padding: 15
+                    } 
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(20, 14, 10, 0.95)',
+                    titleFont: { size: 14, weight: '700' },
+                    bodyFont: { size: 13 },
+                    borderColor: '#d97706',
+                    borderWidth: 1,
+                    padding: 12,
+                    callbacks: {
+                        footer: () => 'Click to run interactive calculus diagnostic'
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    title: { display: true, text: 'Broiler Lifecycle Age (Days)', font: { size: 13, weight: '700' }, color: '#fbbf24' },
+                    grid: { color: 'rgba(217, 119, 6, 0.12)' },
+                    ticks: { color: '#f5f5f4' }
+                },
+                y: {
+                    title: { display: true, text: 'Cumulative Intake (Grams)', font: { size: 13, weight: '700' }, color: '#fbbf24' },
+                    min: 0,
+                    max: 6500,
+                    position: 'left',
+                    grid: { color: 'rgba(217, 119, 6, 0.12)' },
+                    ticks: { color: '#f5f5f4' }
+                },
+                yVelocity: {
+                    title: { display: true, text: 'Velocity (Grams/Bird/Day)', font: { size: 13, weight: '700' }, color: '#38bdf8' },
+                    min: 0,
+                    max: 280,
+                    position: 'right',
+                    grid: { drawOnChartArea: false }, 
+                    ticks: { color: '#f5f5f4' }
+                }
+            },
+            onClick: (event, activeElements) => {
+                if (activeElements.length > 0) {
+                    const dataIndex = activeElements[0].index;
+                    const targetedDay = productionDays[dataIndex];
+                    
+                    const totalFeed = calculateFx(targetedDay);
+                    const feedVelocity = calculateFPrime(targetedDay);
+                    
+                    playSynthTone(feedVelocity);
+                    processHusbandryOutput(targetedDay, totalFeed, feedVelocity);
+                }
+            }
+        },
+        plugins: [{
+            id: 'zoneBackgrounds',
+            beforeDraw: (chart) => {
+                const { ctx, chartArea, scales: { x } } = chart;
+                
+                const zones = [
+                    { start: 0, end: 14, color: 'rgba(217, 119, 6, 0.08)' },
+                    { start: 14, end: 28, color: 'rgba(249, 115, 22, 0.04)' },
+                    { start: 28, end: 42, color: 'rgba(239, 68, 68, 0.04)' }
+                ];
+
+                zones.forEach(zone => {
+                    const startX = x.getPixelForValue(zone.start);
+                    const endX = x.getPixelForValue(zone.end);
+                    ctx.fillStyle = zone.color;
+                    ctx.fillRect(startX, chartArea.top, endX - startX, chartArea.bottom - chartArea.top);
+                });
+            }
+        }]
+    });
+
+    const sliderL = document.getElementById('slider-L');
+    const sliderk = document.getElementById('slider-k');
+    const sliderx0 = document.getElementById('slider-x0');
+
+    function updateSimulatedModel() {
+        L_val = parseFloat(sliderL.value);
+        k_val = parseFloat(sliderk.value);
+        x0_val = parseInt(sliderx0.value);
+
+        document.getElementById('val-L').innerText = L_val + ' g';
+        document.getElementById('val-k').innerText = k_val.toFixed(3);
+        document.getElementById('val-x0').innerText = 'Day ' + x0_val;
+
+        updateFormulaText();
+        updateDatasetArrays();
+        
+        // Efficient dynamic chart dataset swap
+        poultryChart.data.datasets[0].data = [...feedIntakeData];
+        poultryChart.data.datasets[1].data = [...feedVelocityData];
+        poultryChart.update('none'); // Silent update for buttery-smooth responsiveness
+
+        const dayLabelElement = document.getElementById('span-day');
+        if (dayLabelElement && dayLabelElement.innerText !== "0") {
+            const activeDay = parseInt(dayLabelElement.innerText);
+            processHusbandryOutput(activeDay, calculateFx(activeDay), calculateFPrime(activeDay), true);
+        }
+    }
+
+    sliderL.addEventListener('input', updateSimulatedModel);
+    sliderk.addEventListener('input', updateSimulatedModel);
+    sliderx0.addEventListener('input', updateSimulatedModel);
+
+    // Preset mapping configs
+    const presets = {
+        cobb: { L: 5200, k: 0.130, x0: 26 },
+        fast: { L: 5800, k: 0.160, x0: 23 },
+        stress: { L: 4400, k: 0.100, x0: 29 }
+    };
+
+    function setPreset(presetName) {
+        const p = presets[presetName];
+        sliderL.value = p.L;
+        sliderk.value = p.k;
+        sliderx0.value = p.x0;
+
+        document.querySelectorAll('button[id^="preset-"]').forEach(btn => {
+            btn.classList.remove('bg-amber-500', 'text-black', 'border-white');
+            btn.classList.add('bg-amber-950/40', 'text-stone-300', 'border-amber-500/25');
+        });
+        const activeBtn = document.getElementById('preset-' + presetName);
+        activeBtn.classList.remove('bg-amber-950/40', 'text-stone-300', 'border-amber-500/25');
+        activeBtn.classList.add('bg-amber-500', 'text-black', 'border-white');
+
+        updateSimulatedModel();
+    }
+
+    const flockInput = document.getElementById('flock-size-input');
+    flockInput.addEventListener('input', () => {
+        const activeDay = parseInt(document.getElementById('span-day').innerText);
+        const feedVelocity = calculateFPrime(activeDay);
+        calculateFlockRequirements(activeDay, feedVelocity);
+    });
+
+    function calculateFlockRequirements(day, velocity) {
+        const flockSize = parseInt(flockInput.value) || 0;
+        const totalKgPerDay = (flockSize * velocity) / 1000;
+        
+        document.getElementById('calc-day').innerText = day;
+        
+        const totalValEl = document.getElementById('calc-total');
+        const currentVal = parseFloat(totalValEl.innerText.replace(/,/g, '')) || 0;
+        animateValue(totalValEl, currentVal, totalKgPerDay, 500, true);
+    }
+
+    function processHusbandryOutput(day, fx, fprime, isUpdate = false) {
+        const outputPanel = document.getElementById('interactive-output');
+        outputPanel.style.display = 'block';
+
+        const spanDay = document.getElementById('span-day');
+        const spanFx = document.getElementById('span-fx');
+        const spanFprime = document.getElementById('span-fprime');
+
+        if (isUpdate) {
+            spanDay.innerText = day;
+            spanFx.innerText = Math.round(fx).toLocaleString();
+            spanFprime.innerText = fprime.toFixed(2);
+        } else {
+            animateValue(spanDay, parseInt(spanDay.innerText) || 0, day, 400);
+            animateValue(spanFx, parseInt(spanFx.innerText.replace(/,/g, '')) || 0, fx, 600);
+            animateValue(spanFprime, parseFloat(spanFprime.innerText) || 0, fprime, 500, true);
+        }
+
+        calculateFlockRequirements(day, fprime);
+
+        const phaseBox = document.getElementById('span-phase');
+        const explanationBox = document.getElementById('span-explanation');
+        
+        let growthPhase = "";
+        let advisoryText = "";
+
+        if (day <= 14) {
+            growthPhase = "Starter Phase (Brooding Setup)";
+            phaseBox.style.color = "#fbbf24"; 
+            advisoryText = `Chicks are establishing metabolic foundations. Feed consumption speed is low (${fprime.toFixed(2)} g/day) but accelerating rapidly. Maintain strict temperature standards (30-32°C). Program automated system feeders to deliver high-frequency small portions to maximize flock weight uniformity.`;
+        } else if (day > 14 && day <= 28) {
+            growthPhase = "Grower Phase (Metabolic Peak Acceleration)";
+            phaseBox.style.color = "#f97316"; 
+            advisoryText = `Entering maximum acceleration phase toward inflection day ${x0_val}. Accelerated muscular synthesis. Heat load emissions peak exponentially at ${fprime.toFixed(2)} g/day. Maximize ventilation flow speed immediately to avoid extreme heat stress indices. Unexpected velocity drop indicates immediate clinical pathology (e.g. Coccidiosis).`;
+        } else {
+            growthPhase = "Finisher Phase (Saturation Plateau)";
+            phaseBox.style.color = "#ef4444"; 
+            advisoryText = `Total intake volume remains heavy, but absolute growth velocity is plateauing to ${fprime.toFixed(2)} g/day. Feed Conversion Ratio (FCR) efficiency decays from here. Pre-harvest managers must coordinate processing operations within this window to avoid high feed-overhead losses as growth efficiency curves settle.`;
+        }
+
+        phaseBox.innerText = growthPhase;
+        explanationBox.innerText = advisoryText;
+
+        if (!isUpdate) {
+            outputPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    }
+
+    window.onload = function() {
+        setPreset('cobb');
+        initParticles();
+        animateParticles();
+        initFlock();
+        animateFlock();
+    };
+</script>
+
+</body>
+</html>
